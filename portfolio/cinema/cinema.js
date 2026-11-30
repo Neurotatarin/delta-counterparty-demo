@@ -289,6 +289,12 @@
   if(location.hash){const el=reveal(location.hash);if(el)requestAnimationFrame(()=>el.scrollIntoView());}
   scenes.forEach(s=>s.img.addEventListener('load',()=>{s.sprites.clear();resize();}));
   addEventListener('resize',resize,{passive:true});addEventListener('scroll',measure,{passive:true});
+  // Browsers can restore a saved scroll position after deferred scripts have run.
+  // Re-read geometry after that restoration, including back/forward cache returns.
+  const restoreGeometry=()=>requestAnimationFrame(()=>requestAnimationFrame(resize));
+  addEventListener('pageshow',restoreGeometry);
+  addEventListener('load',restoreGeometry,{once:true});
+  document.querySelectorAll('details').forEach(el=>el.addEventListener('toggle',restoreGeometry));
   // Limited pointer depth is ambient, never required for navigating the story.
   addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!paused&&!reduced){pointer.x=(e.clientX/innerWidth-.5);pointer.y=(e.clientY/innerHeight-.5);}},{passive:true});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)measure();});
