@@ -1,0 +1,219 @@
+/* Cinema-only overrides. Load after cinema.css. */
+html { scroll-padding-top: 0; }
+.cinema-page { --control-height: 64px; }
+.cinema-page .film-stage {
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
+}
+.cinema-page .film-chapter { scroll-margin-top: 0; }
+.cinema-page .cinema-after,
+.cinema-page .cinema-footer,
+.cinema-page .film-copy,
+.cinema-page .real-work a,
+.cinema-page .brief-form,
+.cinema-page .demo-input,
+.cinema-page .demo-output { min-width: 0; }
+.cinema-page .film-controls {
+  padding-bottom: max(14px, env(safe-area-inset-bottom));
+}
+.cinema-page .film-controls nav a,
+.cinema-page .film-controls button { min-height: 32px; display: inline-flex; align-items: center; }
+.cinema-page .chapter-caption { bottom: calc(var(--control-height) + 24px + env(safe-area-inset-bottom)); }
+.cinema-page .film-controls.away { visibility: hidden; pointer-events: none; }
+.cinema-page .cinema-disclosure,
+.cinema-page #brief-task,
+.cinema-page #brief-result-title { scroll-margin-top: 24px; }
+.cinema-page .cinema-disclosure > summary > b {
+  font-size: 27px; font-weight: 400; color: var(--gold); transition: rotate .2s;
+}
+.cinema-page .cinema-disclosure[open] > summary > b { rotate: 45deg; }
+.cinema-page .project p,
+.cinema-page .project h3,
+.cinema-page .result-area,
+.cinema-page .lab-bottom,
+.cinema-page .brief-result-actions { overflow-wrap: anywhere; }
+.cinema-page .lab .demo-input,
+.cinema-page .lab .demo-output { color: #153043; }
+.cinema-page .lab blockquote,
+.cinema-page .lab .result-answer,
+.cinema-page .lab .result-note,
+.cinema-page .lab .task-list li,
+.cinema-page .lab .data-grid div span,
+.cinema-page .lab .simulated-success { font-size: 16px; line-height: 1.6; }
+.cinema-page .lab .status,
+.cinema-page .lab .badge,
+.cinema-page .lab .flow-track span,
+.cinema-page .lab .data-grid div small,
+.cinema-page .lab .task-list small,
+.cinema-page .lab .quality-list span,
+.cinema-page .lab .empty-result small,
+.cinema-page .lab .lab-bottom,
+.cinema-page .lab .output-top .micro { font-size: 12px; line-height: 1.5; }
+.cinema-page .lab .small-button,
+.cinema-page .lab .button { min-height: 44px; font-size: 14px; }
+.cinema-page .lab .output-top { flex-wrap: wrap; }
+.cinema-page .lab .status { max-width: 100%; }
+.cinema-page .lab .result-summary { flex-wrap: wrap; }
+.cinema-page .lab .lab-bottom > span:first-child { white-space: normal; }
+.cinema-page .lab .demo-tabs button { overflow-wrap: anywhere; }
+.cinema-page .lab .demo-input .button { min-width: 0; width: 100%; }
+.cinema-page .brief-result-actions > a { margin-left: 0; }
+.cinema-page .service-links a { min-height: 40px; display: inline-flex; align-items: center; }
+
+@media (min-width: 701px) and (max-height: 700px) {
+  .cinema-page .cinema-header { padding-block: 18px; }
+  .cinema-page .signature { font-size: 30px; }
+  .cinema-page .intro-copy { top: 21%; }
+  .cinema-page .intro-copy h1 { font-size: clamp(50px, min(8vw, 14svh), 104px); }
+  .cinema-page .film-copy .eyeline { margin-bottom: 16px; }
+  .cinema-page .film-subtitle { margin-top: 17px; font-size: 15px; }
+  .cinema-page .engine-copy { top: 17%; }
+  .cinema-page .engine-copy h2,
+  .cinema-page .optics-copy h2 { font-size: clamp(43px, min(7vw, 12svh), 85px); }
+  .cinema-page .optics-copy { top: 16%; }
+  .cinema-page .inspection { margin-top: 20px; }
+  .cinema-page .engine-steps { bottom: 24%; }
+  .cinema-page .city-copy { bottom: 40%; }
+  .cinema-page .city-copy h2 { font-size: clamp(40px, min(6vw, 10.5svh), 78px); }
+  .cinema-page .real-work { bottom: 21%; gap: 22px; }
+  .cinema-page .real-work strong { font-size: 25px; }
+  .cinema-page .real-work small { font-size: 13px; }
+  .cinema-page .scene-note { bottom: 22%; }
+}
+
+@media (max-width: 700px) {
+  .cinema-page { --control-height: 58px; }
+  .cinema-page .cinema-header { padding: 20px 6%; gap: 12px; }
+  .cinema-page .cinema-header nav { gap: 16px; }
+  .cinema-page .film-controls { padding-inline: 4%; gap: 10px; }
+  .cinema-page .film-controls nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; min-width: 0; }
+  .cinema-page .film-controls nav a { justify-content: center; font-size: 12px; white-space: nowrap; }
+  .cinema-page .film-controls button { justify-content: center; font-size: 12px; padding: 0; width: 62px; flex: 0 0 62px; }
+  .cinema-page .film-controls nav a::after { bottom: -14px; }
+  .cinema-page .inspection { position: absolute; top: calc(70svh - 92px); gap: 14px; padding: 12px; }
+  .cinema-page .scene-note { bottom: 20%; }
+  .cinema-page .real-work { top: 46%; bottom: auto; gap: 14px; }
+  .cinema-page .real-work a { min-height: 72px; }
+  .cinema-page .real-work a > span { font-size: 11px; }
+  .cinema-page .real-work small { font-size: 13px; }
+  .cinema-page .city-copy { top: 14%; }
+  .cinema-page .city-copy .eyeline { font-size: 11px; }
+  .cinema-page .city .chapter-caption > span { font-size: 11px; }
+  .cinema-page .cinema-disclosure > summary { min-height: 72px; }
+  .cinema-page .lab .demo-input,
+  .cinema-page .lab .demo-output { padding: 20px; }
+  .cinema-page .lab .data-grid { grid-template-columns: 1fr; }
+  .cinema-page .lab .demo-tabs button { font-size: 14px; min-height: 52px; }
+}
+
+@media (max-width: 700px) and (max-height: 740px) {
+  .cinema-page .intro-copy { top: 18%; }
+  .cinema-page .intro-copy h1 { font-size: min(18.7vw, 11.5svh); }
+  .cinema-page .film-copy .eyeline { margin-bottom: 16px; }
+  .cinema-page .film-subtitle { margin-top: 18px; font-size: 15px; }
+  .cinema-page .scene-note { bottom: 22%; }
+  .cinema-page .engine-copy { top: 10%; }
+  .cinema-page .engine-copy h2 { font-size: min(16.7vw, 10svh); }
+  .cinema-page .engine-steps { bottom: 23%; font-size: 12px; gap: 10px; padding: 12px; }
+  .cinema-page .optics-copy { top: 9%; }
+  .cinema-page .optics-copy h2 { font-size: min(15.7vw, 9.5svh); }
+  .cinema-page .optics-copy .film-subtitle { margin-top: 14px; }
+  .cinema-page .demo-label { margin-top: 12px; }
+  .cinema-page .inspection { top: calc(73svh - 78px); }
+  .cinema-page .city-copy { top: 9%; }
+  .cinema-page .city-copy h2 { font-size: min(15.8vw, 9svh); }
+  .cinema-page .city-copy .eyeline { margin-bottom: 14px; }
+  .cinema-page .real-work { top: 42%; gap: 10px; }
+  .cinema-page .real-work a { min-height: 60px; padding-top: 10px; gap: 3px; }
+  .cinema-page .real-work strong { font-size: 22px; }
+  .cinema-page .real-work small { font-size: 12px; }
+  .cinema-page .city .chapter-caption { bottom: calc(var(--control-height) + 14px + env(safe-area-inset-bottom)); }
+}
+
+/* Landscape phones cannot fit a portrait composition; use the wide layout. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .cinema-page .cinema-header { padding-block: 12px; }
+  .cinema-page .cinema-header .signature { font-size: 26px; }
+  .cinema-page .signature > span { display: none; }
+  .cinema-page .edition { display: none; }
+  .cinema-page .intro-copy { top: 21%; max-width: 55%; }
+  .cinema-page .intro-copy h1 { font-size: clamp(36px, 13svh, 64px); }
+  .cinema-page .film-copy .eyeline { margin-bottom: 9px; font-size: 11px; }
+  .cinema-page .film-subtitle { margin-top: 10px; font-size: 14px; max-width: 300px; }
+  .cinema-page .scene-note { display: none; }
+  .cinema-page .engine-copy,
+  .cinema-page .optics-copy { left: auto; right: 5%; width: 43%; top: 12%; }
+  .cinema-page .engine-copy h2,
+  .cinema-page .optics-copy h2 { font-size: clamp(31px, 11svh, 55px); }
+  .cinema-page .engine-steps { bottom: 24%; right: 5%; left: auto; font-size: 12px; }
+  .cinema-page .inspection { position: static; gap: 14px; margin-top: 14px; padding: 0; background: none; border: 0; font-size: 12px; }
+  .cinema-page .demo-label { font-size: 10px; margin-top: 8px; }
+  .cinema-page .city-copy { left: 5%; top: 12%; bottom: auto; }
+  .cinema-page .city-copy h2 { font-size: clamp(33px, 10svh, 50px); }
+  .cinema-page .real-work { left: 5%; right: 5%; top: auto; bottom: 25%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .cinema-page .real-work a { min-height: 0; padding-top: 8px; gap: 5px; }
+  .cinema-page .real-work a > span { font-size: 10px; }
+  .cinema-page .real-work strong { font-size: 21px; }
+  .cinema-page .real-work small { font-size: 12px; }
+  .cinema-page .chapter-caption { bottom: calc(var(--control-height) + 10px + env(safe-area-inset-bottom)); font-size: 10px; }
+  .cinema-page .chapter-caption a { font-size: 13px; }
+}
+
+@media (max-width: 350px) {
+  .cinema-page .cinema-header nav { gap: 10px; font-size: 12px; }
+  .cinema-page .signature { font-size: 26px; }
+  .cinema-page .film-controls { gap: 7px; padding-inline: 3%; }
+  .cinema-page .film-controls nav { gap: 4px; }
+  .cinema-page .film-controls nav a { font-size: 11px; }
+  .cinema-page .film-controls button { font-size: 11px; width: 53px; flex-basis: 53px; }
+  .cinema-page .inspection { font-size: 12px; gap: 11px; }
+}
+
+@media (max-height: 400px) and (orientation: landscape) {
+  .cinema-page .film-chapter:not(.city) .chapter-caption { display: none; }
+  .cinema-page .intro-copy h1 { font-size: 11svh; }
+  .cinema-page .film-subtitle { font-size: 13px; }
+  .cinema-page .city-copy { top: 7%; }
+  .cinema-page .city-copy .eyeline { display: none; }
+  .cinema-page .real-work { bottom: 30%; }
+  .cinema-page .real-work small { display: none; }
+  .cinema-page .city .chapter-caption > span { display: none; }
+  .cinema-page .city .chapter-caption { justify-content: flex-end; }
+}
+
+/* Reduced motion stays readable even on a very short viewport. */
+.cinema-page.reduced .film-chapter { height: auto; min-height: 100svh; }
+.cinema-page.reduced .film-stage { position: relative; }
+@media (prefers-reduced-motion: reduce) {
+  .cinema-page:not(.motion-opt-in) .film-chapter { height: auto; min-height: 100svh; }
+  .cinema-page:not(.motion-opt-in) .film-stage { position: relative; }
+}
+
+.cinema-page .project img{display:block;width:100%;height:clamp(180px,22vw,300px);object-fit:cover;animation:projectBreath 12s ease-in-out infinite alternate;transform-origin:center}.cinema-page .featured-project{overflow:hidden}.cinema-page .project-body{position:relative;z-index:1;background:#0c2334}.cinema-page.paused .project img{animation-play-state:paused}.cinema-page.reduced .project img{animation:none}.no-script-note{padding:30px 5%;font-size:16px}@keyframes projectBreath{from{transform:scale(1)}to{transform:scale(1.045)}}
+.cinema-page .demo-tabs button>span{display:none}
+.cinema-page .demo-tabs button{justify-content:center;color:#466678;border-color:#a4bac6}
+.cinema-page .demo-tabs button[aria-selected=true]{background:#143b51;border-color:#143b51;color:#fff}
+.cinema-page .demo-panel{border-color:#a4bac6}
+.cinema-page .demo-input{background:#d5e2e8}
+.cinema-page .demo-output{background:#f1f6f8;border-color:#a4bac6}
+.cinema-page .demo-input label,.cinema-page .micro,.cinema-page .input-foot,.cinema-page .lab-bottom{color:#4c6a7b}
+.cinema-page .demo-input select{background:#f6fafc;border-color:#9fb7c5;color:#17394c}
+.cinema-page .demo-input blockquote{color:#365569;border-color:#b9894e}
+.cinema-page .demo-input .button.dark,.cinema-page .result-area .small-button{background:#143b51;color:#fff;border-color:#143b51}
+.cinema-page .status,.cinema-page .badge,.cinema-page .flow-track span{color:#466679;background:#dce8ee;border-color:#adc3cf}
+.cinema-page .status.done,.cinema-page .flow-track span.active,.cinema-page .simulated-success{color:#163f54;background:#d4e8ef;border-color:#6899b0}
+.cinema-page .badge.warn{background:#f4e5cb;color:#715021}
+.cinema-page .result-note,.cinema-page .result-answer{background:#e2ebf0;color:#34566a;border-color:#b9894e}
+.cinema-page .result-note strong{color:#183e53}
+.cinema-page .empty-result,.cinema-page .empty-result p,.cinema-page .empty-result small,.cinema-page .empty-result>span{color:#627e8e}
+.cinema-page .data-grid,.cinema-page .output-top,.cinema-page .task-list li{border-color:#c0d2dd}
+.cinema-page .data-grid div small,.cinema-page .task-list small,.cinema-page .quality-list span{color:#476b80;border-color:#aec5d2}
+.cinema-page .brief-form{background:#0b283a;border-color:#36566b}
+.cinema-page .brief-form label,.cinema-page .brief-result pre{color:#c8dce7}
+.cinema-page .brief-form select,.cinema-page .brief-form textarea{background:#071d2a;border-color:#426278;color:#d7e7ef}
+.cinema-page .brief-form textarea::placeholder,.cinema-page .privacy-note{color:#98b3c3}
+.cinema-page .lab .button.dark,.cinema-page .route-options button[aria-pressed=true]{background:#143b51;color:#fff;border-color:#143b51}
+.cinema-page .demo-output blockquote{color:#365569;border-color:#b9894e}
+.cinema-page .demo-disclosure{color:#4d6878}
+.cinema-page .demo-disclosure>span{background:#d9e7ef;color:#365569;border-color:#9eb9c9}
